@@ -10,11 +10,11 @@ English | [中文](README.zh.md)
 
 ## Compatibility
 
-**Plugin 0.1.10 targets DeepSeek Harness v0.2.2-rc.1.** It uses the new native context-menu service and handles the updated session publication states. The legacy v0.2.1-rc.5 menu fallback remains, but the full runtime checks for this release target v0.2.2-rc.1.
+**Plugin 0.1.10 is compatible with DeepSeek Harness `v0.2.2-rc.5`.** On November 30, 2026, all 20 repository tests passed on Windows using the official rc.5 components, with no skips.
 
-The unchanged runtime code passed **20 tests** in 0.1.8, including three integration tests using pinned official Harness components. They cover native menu registration, stopping an active Agent turn, workspace synchronization, plain and zstd log deletion, projection-cache cleanup, and recreating the host from persisted data. Other sessions and historical cost records are preserved.
+The tests covered delete confirmation in the native session menu, stopping an active Agent turn, deleting plain and zstd logs, and cleaning up workspace records and the projection cache. After the host restarted, the deleted session stayed gone and the other session in the same workspace was still present. A separate test listed and restored an archived session and confirmed that it kept its workspace membership and its log on disk.
 
-**Desktop version manually verified:** on November 6, 2026, desktop session deletion was verified with 0.1.8 and confirmed to work normally. Version 0.1.10 updates documentation and package metadata only; runtime code is unchanged. Session teardown uses version-specific host internals, so compatibility with other Harness versions is not assumed. See the [compatibility report](https://github.com/MS666666/dsh-archive-manager/blob/main/docs/compatibility-0.2.2-rc.1.md) for the exact scope and reproduction steps.
+The manual desktop check covered `v0.2.2-rc.1`. On November 6, 2026, session deletion was confirmed with plugin 0.1.8, which has the same runtime code as 0.1.10. The plugin also retains the legacy menu fallback for `v0.2.1-rc.5`.
 
 ## Features
 
@@ -117,7 +117,7 @@ Do not include credentials, usernames, machine-specific paths, or private conver
 
 ## Development and verification
 
-Requires a Node version compatible with the target Harness. Runtime verification for 0.1.8 used Node 24 and official v0.2.2-rc.1 packages.
+The commands below use the repository’s pinned `v0.2.2-rc.1` components. The `v0.2.2-rc.5` check used Node 24 and official rc.5 components in a separate test copy, with the `registerFactory` method added to the menu test’s mock slot service.
 
 ```powershell
 npm run setup:integration
